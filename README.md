@@ -64,7 +64,7 @@ olist_project/
 - [x] Load the 9 CSV files into a SQLite database
 - [x] Understand the data model and the relationships between tables
 - [x] First exploration queries (order counts, order statuses, orders vs. unique customers)
-- [ ] Data quality checks: nulls, duplicates, date formats, orphaned records *(in progress)*
+- [-] Data quality checks: nulls, duplicates, date formats, orphaned records 
 - [ ] Sales trends and product category performance
 - [ ] Customer analysis: repeat buyers and RFM segmentation
 - [ ] Delivery performance vs. review scores
@@ -74,9 +74,15 @@ olist_project/
 
 ## Findings
 
-*To be added as each stage is finished.*
+## Data quality findings
+
+- **Corrupted dates fixed.** Opening and saving a CSV in Excel rewrote the dates as month/day/year with no seconds, which made all 99,441 order dates unreadable to SQLite. I caught it with a parse check, re-downloaded the source files, and reloaded the database.
+
+- **Missing delivery dates are mostly legitimate.** About 3,000 orders have no delivery date, almost all because they are shipped, in processing, cancelled, or unavailable. I keep them and exclude them from delivery-time calculations. 8 orders marked "delivered" have no delivery date, which I flag as inconsistent.
+- **The geolocation table has about 26% exact duplicate rows** (1,000,163 rows, 738,332 distinct). I will deduplicate it before any location analysis.
+- **Orders, customers, and products have no duplicate IDs.**
 
 ## Author
 
 **Dinah Buyeke Agwata**
-[LinkedIn URL] | dinahbagwata@gmail.com
+dinahbagwata@gmail.com
