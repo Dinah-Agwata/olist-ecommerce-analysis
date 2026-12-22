@@ -64,8 +64,8 @@ olist_project/
 - [x] Load the 9 CSV files into a SQLite database
 - [x] Understand the data model and the relationships between tables
 - [x] First exploration queries (order counts, order statuses, orders vs. unique customers)
-- [-] Data quality checks: nulls, duplicates, date formats, orphaned records 
-- [ ] Sales trends and product category performance
+- [x] Data quality checks: nulls, duplicates, date formats, orphaned records 
+- [x ] Sales trends and product category performance
 - [ ] Customer analysis: repeat buyers and RFM segmentation
 - [ ] Delivery performance vs. review scores
 - [ ] Python analysis and charts
@@ -81,6 +81,12 @@ olist_project/
 - **Missing delivery dates are mostly legitimate.** About 3,000 orders have no delivery date, almost all because they are shipped, in processing, cancelled, or unavailable. I keep them and exclude them from delivery-time calculations. 8 orders marked "delivered" have no delivery date, which I flag as inconsistent.
 - **The geolocation table has about 26% exact duplicate rows** (1,000,163 rows, 738,332 distinct). I will deduplicate it before any location analysis.
 - **Orders, customers, and products have no duplicate IDs.**
+
+- **The first and last months are incomplete.** Orders for Sep to Dec 2016 and Sep to Oct 2018 are very sparse, so trend analysis uses January 2017 to August 2018 only.
+
+- **Zero-value payments belong to cancelled orders.** The 3 payments with an undefined type are all on cancelled orders, so revenue calculations exclude cancelled orders.
+
+- **Table relationships are intact.** There are no orders without customers or items without products. The 775 orders without items are almost all unavailable or cancelled.
 
 ## Author
 
